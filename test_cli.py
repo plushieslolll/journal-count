@@ -15,6 +15,11 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_regression(self):
+        self.check([], '{"_SYSTEMD_UNIT":"user@1000.service","_SYSTEMD_USER_UNIT":"pipewire.service"}\n'
+                       '{"_SYSTEMD_UNIT":"user@1000.service","_SYSTEMD_USER_UNIT":"dbus.service"}',
+                   '1 pipewire.service\n1 dbus.service')
+
     def test_examples(self):
         self.check([], '{}', '1 (unknown)')
         self.check([], 'bad', None)
