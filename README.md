@@ -22,3 +22,7 @@ Replace example.txt with your own input or pipe text to the script.
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+User services often share the system unit user@1000.service. Prefer _SYSTEMD_USER_UNIT when present so unrelated desktop services get their own counts.
