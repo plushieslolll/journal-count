@@ -4,9 +4,14 @@ import json
 import sys
 from collections import Counter
 
+jsonl = sys.argv[1:2] == ['--jsonl']
+if jsonl:
+    del sys.argv[1]
+
 if sys.argv[1:] in (["-h"], ["--help"]):
-    print("Usage: python3 journal-count.py < records.jsonl")
+    print("Usage: python3 journal-count.py [--jsonl] < records.jsonl")
     print(__doc__)
+    print('Use --jsonl first for one JSON object per result.')
     print('Pipe journalctl -b -o json to count records for the current boot. Messages are never printed.')
     print('Example: python3 journal-count.py < example.txt')
     sys.exit(0)
@@ -24,4 +29,10 @@ for name,count in counts.most_common():
     # Escape the backslash first to distinguish a literal backslash-n.
     label = (name.replace('\\', '\\\\').replace('\n', '\\n')
              .replace('\r', '\\r').replace('\t', '\\t'))
-    print(count, label)
+    if jsonl:
+        print(json.dumps({
+            'identifier': name,
+            'count': count,
+        }, allow_nan=False))
+    else:
+        print(count, label)

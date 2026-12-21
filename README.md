@@ -19,6 +19,20 @@ python3 journal-count.py < example.txt
 
 Replace example.txt with your own input or pipe text to the script.
 
+## JSON Lines
+
+Write journal record counts as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 journal-count.py --jsonl < example.txt
+```
+
+First output record
+
+```json
+{"identifier": "cups.service", "count": 2}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
