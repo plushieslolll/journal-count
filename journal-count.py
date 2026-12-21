@@ -21,4 +21,7 @@ for n,line in enumerate(sys.stdin,1):
     except (ValueError, AttributeError):
         sys.exit(f'Invalid journal record on line {n}')
 for name,count in counts.most_common():
-    print(count,name)
+    # Escape the backslash first to distinguish a literal backslash-n.
+    label = (name.replace('\\', '\\\\').replace('\n', '\\n')
+             .replace('\r', '\\r').replace('\t', '\\t'))
+    print(count, label)

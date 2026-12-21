@@ -32,6 +32,10 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        self.check([], '{"SYSLOG_IDENTIFIER":"a\\nb"}', '1 a\\nb')
+        self.check([], '{"SYSLOG_IDENTIFIER":"a\\\\nb"}', '1 a\\\\nb')
+
     def test_examples(self):
         self.check([], '{}', '1 (unknown)')
         self.check([], 'bad', None)
